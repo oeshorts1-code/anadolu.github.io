@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AnadoluOS</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:system-ui, Arial;
+}
+
+body{
+    background:#f6f8fc;
+    color:#1f2937;
+    font-size:18px;
+    line-height:1.85;
+    overflow-x:hidden;
+}
+
+/* TOP */
+.topbar{
+    background:#0f172a;
+    color:#fff;
+    padding:14px 10%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* NAV */
+nav{
+    background:#fff;
+    padding:20px 10%;
+    border-bottom:1px solid #e5e7eb;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+/* HERO */
+.hero{
+    padding:180px 10%;
+    background:linear-gradient(135deg,#dbeafe,#ffffff);
+}
+
+.hero h1{
+    font-size:64px;
+    line-height:1.1;
+    margin-bottom:20px;
+}
+
+.hero p{
+    max-width:1000px;
+    font-size:20px;
+    color:#4b5563;
+    margin-bottom:14px;
+}
+
+/* SECTIONS */
+section{
+    padding:140px 10%;
+}
+
+/* VISION */
+.vision{
+    background:#0f172a;
+    color:#fff;
+}
+
+.vision p{
+    color:#cbd5e1;
+    font-size:20px;
+    max-width:1000px;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:26px;
+}
+
+/* CARD */
+.card{
+    background:#fff;
+    padding:28px;
+    border-radius:14px;
+    border:1px solid #e5e7eb;
+}
+
+/* DASHBOARD */
+.dashboard{
+    background:#f8fafc;
+}
+
+.dashgrid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.dash{
+    background:#fff;
+    padding:24px;
+    border-radius:12px;
+    border:1px solid #e5e7eb;
+}
+
+/* COUNTDOWN */
+#countdown{
+    font-size:36px;
+    color:#2563eb;
+    margin-top:10px;
+}
+
+/* LANG */
+[data-en]{display:none;}
+
+.lang-btn{
+    background:#2563eb;
+    color:#fff;
+    border:none;
+    padding:8px 12px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+/* SCROLL */
+.fade{
+    opacity:0;
+    transform:translateY(25px);
+    transition:.6s;
+}
+
+.fade.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* MOBILE */
+@media(max-width:700px){
+    .hero h1{font-size:38px;}
+    section{padding:100px 8%;}
+    .dashgrid{grid-template-columns:1fr;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    <div>AnadoluOS Portal</div>
+    <button class="lang-btn" onclick="toggleLang()">TR / EN</button>
+</div>
+
+<nav>
+    <h3>AnadoluOS</h3>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+<h1 class="fade">
+<span data-tr>FreeBSD tabanlı modern işletim sistemi</span>
+<span data-en>Modern FreeBSD-based operating system</span>
+</h1>
+
+<p class="fade">
+<span data-tr>AnadoluOS hafif ve modüler bir UNIX sistemidir.</span>
+<span data-en>AnadoluOS is a lightweight and modular UNIX system.</span>
+</p>
+
+<p class="fade">
+<span data-tr>Sistem sade, hızlı ve kontrol edilebilir yapıdadır.</span>
+<span data-en>The system is simple, fast and controllable.</span>
+</p>
+
+</section>
+
+<!-- LOCATION -->
+<section class="fade">
+
+<h2>
+<span data-tr>Geliştirme Yeri</span>
+<span data-en>Development Location</span>
+</h2>
+
+<p>
+<span data-tr>
+AnadoluOS geliştirme süreci Türkiye’de, Bursa’da yer alan Sadettin Türkün Ortaokulu ortamında başlatılmıştır. Sistem, burada yapılan yazılım çalışmaları ve deneysel sistem tasarımları ile şekillenmiştir.
+</span>
+
+<span data-en>
+The development process of AnadoluOS was initiated in Turkey, in Bursa, at Sadettin Türkün Middle School. The system has been shaped through software development and experimental system design work carried out there.
+</span>
+</p>
+
+<p>
+<span data-tr>
+Proje, eğitim ortamında başlayan bir sistem tasarım çalışmasının zamanla genişletilmesiyle ortaya çıkmıştır.
+</span>
+
+<span data-en>
+The project emerged from a system design study that started in an educational environment and was gradually expanded over time.
+</span>
+</p>
+
+</section>
+
+<!-- STABLE -->
+<section class="fade">
+
+<h2>
+<span data-tr>Stabil Sürüm Durumu</span>
+<span data-en>Stable Release Status</span>
+</h2>
+
+<p>
+<span data-tr>Geliştirme süreci aktif olarak devam etmektedir.</span>
+<span data-en>Development is actively ongoing.</span>
+</p>
+
+<div class="card fade" style="text-align:center; margin-top:25px;">
+
+<h3>
+<span data-tr>Stabil sürüme kalan süre</span>
+<span data-en>Time remaining until stable release</span>
+</h3>
+
+<div id="countdown">--</div>
+
+<p style="font-size:13px; color:#6b7280; margin-top:8px;">
+<span data-tr>Hedef: 10 Haziran</span>
+<span data-en>Target: June 10</span>
+</p>
+
+</div>
+
+</section>
+
+<!-- FEATURES -->
+<section>
+
+<h2 class="fade">
+<span data-tr>Özellikler</span>
+<span data-en>Features</span>
+</h2>
+
+<div class="grid">
+
+<div class="card fade">
+<span data-tr>FreeBSD çekirdeği stabilite sağlar.</span>
+<span data-en>FreeBSD kernel provides stability.</span>
+</div>
+
+<div class="card fade">
+<span data-tr>UNIX izin sistemi güvenlik sunar.</span>
+<span data-en>UNIX permission system ensures security.</span>
+</div>
+
+<div class="card fade">
+<span data-tr>Düşük kaynak kullanımı.</span>
+<span data-en>Low resource usage.</span>
+</div>
+
+<div class="card fade">
+<span data-tr>Ports sistemi yazılım yönetimi.</span>
+<span data-en>Ports system software management.</span>
+</div>
+
+</div>
+
+</section>
+
+<!-- VISION -->
+<section class="vision fade">
+
+<h2>
+<span data-tr>Vizyon</span>
+<span data-en>Vision</span>
+</h2>
+
+<p>
+<span data-tr>
+AnadoluOS karmaşık sistemleri sadeleştirir.  
+Şeffaf, hızlı ve kontrol edilebilir yapı sunar.  
+Amaç öngörülebilir sistem davranışıdır.
+</span>
+
+<span data-en>
+AnadoluOS simplifies complex systems.  
+It provides a transparent, fast and controllable structure.  
+The goal is predictable system behavior.
+</span>
+</p>
+
+</section>
+
+<!-- STATUS -->
+<section class="dashboard fade">
+
+<h2>
+<span data-tr>Sistem Durumu</span>
+<span data-en>System Status</span>
+</h2>
+
+<div class="dashgrid">
+
+<div class="dash">
+<span data-tr>Çekirdek: Kararlı</span>
+<span data-en>Kernel: Stable</span>
+</div>
+
+<div class="dash">
+<span data-tr>Arayüz: Geliştiriliyor</span>
+<span data-en>Interface: In development</span>
+</div>
+
+<div class="dash">
+<span data-tr>Stabil Sürüm: Planlandı</span>
+<span data-en>Stable Release: Planned</span>
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+let lang="tr";
+
+/* LANG FIX */
+function toggleLang(){
+    lang = (lang==="tr") ? "en" : "tr";
+
+    document.querySelectorAll("[data-tr]").forEach(e=>{
+        e.style.display = (lang==="tr") ? "inline" : "none";
+    });
+
+    document.querySelectorAll("[data-en]").forEach(e=>{
+        e.style.display = (lang==="en") ? "inline" : "none";
+    });
+
+    updateCountdown();
+}
+
+/* SCROLL */
+const items=document.querySelectorAll(".fade");
+
+const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+        if(e.isIntersecting){
+            e.target.classList.add("show");
+        }
+    });
+},{threshold:0.15});
+
+items.forEach(e=>obs.observe(e));
+
+/* COUNTDOWN */
+const targetDate = new Date(new Date().getFullYear(), 5, 10, 0, 0, 0);
+
+function updateCountdown(){
+    const now = new Date().getTime();
+    const diff = targetDate.getTime() - now;
+
+    const el = document.getElementById("countdown");
+
+    if(diff <= 0){
+        el.innerText = (lang==="tr") ? "YAYINLANDI" : "RELEASED";
+        return;
+    }
+
+    const d = Math.floor(diff / (1000*60*60*24));
+    const h = Math.floor((diff / (1000*60*60)) % 24);
+    const m = Math.floor((diff / (1000*60)) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+
+    el.innerText = (lang==="tr")
+        ? `${d}g ${h}s ${m}d ${s}sn`
+        : `${d}d ${h}h ${m}m ${s}s`;
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+</script>
+
+</body>
+  </html>
